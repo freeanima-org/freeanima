@@ -1,5 +1,7 @@
 import { it, expect, beforeEach, afterEach, afterAll } from "bun:test";
+import { getDb } from "@freeanima/core/db/pg";
 import { countNotifications } from "@freeanima/core/db/pg/notifications";
+import { notifications } from "@freeanima/core/db/schema";
 import { getResolvedWorldContext } from "@freeanima/core/config/world-context";
 import { describePg } from "../../helpers/pg-test-gate.ts";
 import {
@@ -28,6 +30,8 @@ describePg("notifications PG", () => {
 
   beforeEach(async () => {
     await beginIntegrationCase("freeanima-notif-");
+    // 集成测同进程共享库；清掉其它用例可能写入的 user/agent 通知，保持本用例计数独立
+    await getDb().delete(notifications);
   });
 
   afterEach(async () => {
