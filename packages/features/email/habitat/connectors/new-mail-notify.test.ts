@@ -1,11 +1,14 @@
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import {
   bindResolvedWorldContext,
   resetResolvedWorldContextForTest,
 } from "@freeanima/core/config/world-context";
+import { bindActiveRuntimeConfig, Config, resetActiveConfigForTest } from "@freeanima/core/config";
+import * as notificationMod from "@freeanima/capabilities/tools/notification";
 import {
   bucketNewMailSubjectsByWorld,
   buildNewMailNotificationContent,
+  notifyNewMailFromSyncResults,
 } from "./new-mail-notify.ts";
 import type { NewMailNotifyItem } from "@freeanima/features/email/domain";
 
@@ -27,6 +30,7 @@ beforeEach(() => {
 
 afterEach(() => {
   resetResolvedWorldContextForTest();
+  resetActiveConfigForTest();
 });
 
 function mail(
@@ -92,5 +96,58 @@ describe("bucketNewMailSubjectsByWorld", () => {
       { kind: "user", mails: [mail({ message_id: 10, subject: "User mail" })] },
       { kind: "agent", mails: [mail({ message_id: 20, subject: "Agent mail" })] },
     ]);
+  });
+});
+
+describe("notifyNewMailFromSyncResults", () => {
+  const results = [
+    {
+      account_id: 1,
+      world_id: 10,
+      upserted_messages: 1,
+      upserted_threads: 1,
+      highest_uid: 1,
+      new_mails: [mail({ message_id: 10, subject: "User mail" })],
+    },
+  ];
+
+  test("skips by default when new_mail source is disabled", async () => {
+    bindActiveRuntimeConfig(Config.fromSnapshot({}));
+    const spy = spyOn(notificationMod, "getNotificationPort");
+    try {
+      const wrote = await notifyNewMailFromSyncResults(results);
+      expect(wrote).toBe(false);
+      expect(spy).not.toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  test("writes notifications when new_mail source is enabled", async () => {
+    bindActiveRuntimeConfig(
+      Config.fromSnapshot({ notifications: { sources: { new_mail: true } } }),
+    );
+    const created: Array<{ recipient_kind: string; title: string }> = [];
+    const spy = spyOn(notificationMod, "getNotificationPort").mockReturnValue({
+      getUserRecipient: () => ({ kind: "user" as const, id: 1 }),
+      getAgentRecipient: () => ({ kind: "agent" as const, id: 2 }),
+      existsBySourceRef: async () => false,
+      create: async (input) => {
+        created.push(input);
+        return {} as never;
+      },
+      list: async () => [],
+      markRead: async () => null,
+      markReadBySourceRef: async () => 0,
+    });
+    try {
+      const wrote = await notifyNewMailFromSyncResults(results);
+      expect(wrote).toBe(true);
+      expect(created).toHaveLength(1);
+      expect(created[0]?.recipient_kind).toBe("user");
+      expect(created[0]?.title).toBe("新邮件：User mail");
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

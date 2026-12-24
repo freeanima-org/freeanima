@@ -1,4 +1,4 @@
-import { getResolvedWorldContext } from "@freeanima/core/config";
+import { getResolvedWorldContext, isActiveNotificationSourceEnabled } from "@freeanima/core/config";
 import { getNotificationPort } from "@freeanima/capabilities/tools/notification";
 import type { EmailSyncResult, NewMailNotifyItem } from "@freeanima/features/email/domain";
 
@@ -85,6 +85,7 @@ export function bucketNewMailSubjectsByWorld(results: EmailSyncResult[]): NewMai
 
 /** 按账户 world 写入对应 subject 收件箱（手动同步勿调用） */
 export async function notifyNewMailFromSyncResults(results: EmailSyncResult[]): Promise<boolean> {
+  if (!isActiveNotificationSourceEnabled("new_mail")) return false;
   const buckets = bucketNewMailSubjectsByWorld(results);
   if (buckets.length === 0) return false;
   const port = getNotificationPort();

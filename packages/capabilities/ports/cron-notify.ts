@@ -1,4 +1,5 @@
 import type { CronJob } from "@freeanima/capabilities/connectors/cron/models";
+import { isActiveNotificationSourceEnabled } from "@freeanima/core/config";
 
 import { platformPorts } from "./service.ts";
 
@@ -29,6 +30,7 @@ export function unregisterCronNotify(): void {
 }
 
 export async function notifyCronResult(job: CronJob, payload: CronNotifyPayload): Promise<void> {
+  if (!isActiveNotificationSourceEnabled("cron")) return;
   const fn = platformPorts().cronNotify;
   if (!fn) return;
   await fn(job, payload);
@@ -77,6 +79,7 @@ export function unregisterInprocessBuiltinFailureNotify(): void {
 export async function notifyInprocessBuiltinFailure(
   payload: InprocessBuiltinFailurePayload,
 ): Promise<void> {
+  if (!isActiveNotificationSourceEnabled("inprocess_builtin_failure")) return;
   const fn = platformPorts().inprocessFailureNotify;
   if (!fn) return;
   await fn(payload);

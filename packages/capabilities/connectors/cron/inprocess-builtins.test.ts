@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
+import { bindActiveRuntimeConfig, Config, resetActiveConfigForTest } from "@freeanima/core/config";
 
 import {
   registerInprocessBuiltinFailureNotify,
@@ -27,6 +28,7 @@ describe("inprocess-builtins", () => {
     resetInprocessBuiltinsForTest();
     resetCronBuiltinHandlersForTests();
     unregisterInprocessBuiltinFailureNotify();
+    resetActiveConfigForTest();
   });
 
   test("extractInprocessFailureMessage 识别 ok:false / 缺 handler", () => {
@@ -78,6 +80,11 @@ describe("inprocess-builtins", () => {
   });
 
   test("失败时调用 failure notify（抛错与 ok:false）", async () => {
+    bindActiveRuntimeConfig(
+      Config.fromSnapshot({
+        notifications: { sources: { inprocess_builtin_failure: true } },
+      }),
+    );
     const seen: Array<{ id: string; error: string }> = [];
     registerInprocessBuiltinFailureNotify(async (payload) => {
       seen.push({ id: payload.id, error: payload.error });

@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, spyOn } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 
 import * as notificationMod from "@freeanima/capabilities/tools/notification";
+import { bindActiveRuntimeConfig, Config, resetActiveConfigForTest } from "@freeanima/core/config";
 import {
   notifySoftFailure,
   registerSoftFailureNotify,
@@ -8,8 +9,17 @@ import {
 } from "@freeanima/core/soft-failure";
 import { deliverSoftFailureNotify } from "./soft-failure-notify.ts";
 
+beforeEach(() => {
+  bindActiveRuntimeConfig(
+    Config.fromSnapshot({
+      notifications: { sources: { soft_failure: true } },
+    }),
+  );
+});
+
 afterEach(() => {
   unregisterSoftFailureNotify();
+  resetActiveConfigForTest();
 });
 
 function withNotificationPort(
@@ -110,6 +120,23 @@ describe("deliverSoftFailureNotify / notifySoftFailure", () => {
         expect(created[0]?.recipient_kind).toBe("user");
       },
     );
+  });
+
+  it("skips when soft_failure source is disabled by default", async () => {
+    bindActiveRuntimeConfig(Config.fromSnapshot({}));
+    const spy = spyOn(notificationMod, "getNotificationPort");
+    try {
+      registerSoftFailureNotify(deliverSoftFailureNotify);
+      const action = await notifySoftFailure({
+        sourceRef: "test:soft:disabled",
+        title: "x",
+        body: "y",
+      });
+      expect(action).toBe("skipped");
+      expect(spy).not.toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it("skips when notification port missing", async () => {
