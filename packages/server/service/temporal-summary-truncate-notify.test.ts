@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it, spyOn } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 
 import * as notificationMod from "@freeanima/capabilities/tools/notification";
+import { bindActiveRuntimeConfig, Config, resetActiveConfigForTest } from "@freeanima/core/config";
 import {
   registerSoftFailureNotify,
   unregisterSoftFailureNotify,
@@ -8,8 +9,17 @@ import {
 import { deliverSoftFailureNotify } from "./soft-failure-notify.ts";
 import { notifyTemporalSummarySystemTruncated } from "./temporal-summary-truncate-notify.ts";
 
+beforeEach(() => {
+  bindActiveRuntimeConfig(
+    Config.fromSnapshot({
+      notifications: { sources: { soft_failure: true } },
+    }),
+  );
+});
+
 afterEach(() => {
   unregisterSoftFailureNotify();
+  resetActiveConfigForTest();
 });
 
 function withNotificationPort(

@@ -3,6 +3,7 @@ import { shellModulesSettingsSection } from "@freeanima/app-frame/spa/settings/m
 import { aboutSettingsSection } from "@freeanima/app-frame/spa/settings/about/about-section.ts";
 import { appearanceSettingsSection } from "@freeanima/app-frame/spa/settings/appearance/appearance-section.ts";
 import { alertSettingsSection } from "@freeanima/app-frame/spa/settings/alert/alert-settings-section.ts";
+import { notificationSourcesSettingsSection } from "@freeanima/app-frame/spa/settings/notifications/notification-sources-section.ts";
 import { voiceAssistantSettingsSection } from "@freeanima/app-frame/spa/settings/voice-assistant/voice-assistant-settings-section.ts";
 import { habitatConnectionSettingsSection } from "@freeanima/app-frame/spa/settings/habitat-config/habitat-connection-section.ts";
 import { habitatConfigSettingsBindings } from "@freeanima/app-frame/spa/settings/habitat-config/habitat-config-sections.ts";
@@ -25,6 +26,7 @@ export function createBrowserLikeSettingsBindings(
     { section: shellModulesSettingsSection },
     { section: appearanceSettingsSection },
     { section: alertSettingsSection },
+    { section: notificationSourcesSettingsSection },
     { section: voiceAssistantSettingsSection },
     { section: habitatConnectionSettingsSection, store: stores.habitat },
     ...habitatConfigSettingsBindings,

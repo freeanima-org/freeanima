@@ -110,6 +110,22 @@ Subject 实体 id 在栖息地启动时绑定进内存 **`ResolvedWorldContext`*
 
 梦境流水线**不会**创建通知（提醒已移除）。
 
+### 自动通知来源开关（默认关闭）
+
+以下四类自动系统通知默认**全部关闭**，可在「设置 → 栖息地服务 → 通知来源」按来源开启。
+配置保存在栖息地运行时配置 `notifications.sources`，热生效；开关缺失按 `false` 处理：
+
+| 配置键                      | 覆盖来源                                                        |
+| --------------------------- | --------------------------------------------------------------- |
+| `soft_failure`              | 软失败通知（记忆/向量/全文索引/MCP/Redis/压缩摘要等后台失败）   |
+| `cron`                      | Cron 任务成功/失败通知（成功仍受任务 `notify_on_success` 约束） |
+| `inprocess_builtin_failure` | 进程内 builtin 维护任务失败通知                                 |
+| `new_mail`                  | 自动邮件同步发现新邮件时的汇总通知                              |
+
+关闭时**不写 user/agent Inbox**，因此不触发 `notification.created` 本机提醒、气泡、角标或
+Agent 注入；任务本身、邮件入库与失败日志仍照常运行。已写入的历史通知不受开关影响。
+环境健康变化、任务/日历/番茄钟、聊天未读及 `notification_send` 工具通知不在此开关范围内。
+
 ## Agent 意识
 
 未读的 agent 通知在推理时通过仅运行时的 **`assistant(name=notification_context)`**

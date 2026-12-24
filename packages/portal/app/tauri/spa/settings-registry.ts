@@ -10,6 +10,7 @@ import { shellModulesSettingsSection } from "@freeanima/app-frame/spa/settings/m
 import { aboutSettingsSection } from "@freeanima/app-frame/spa/settings/about/about-section.ts";
 import { appearanceSettingsSection } from "@freeanima/app-frame/spa/settings/appearance/appearance-section.ts";
 import { alertSettingsSection } from "@freeanima/app-frame/spa/settings/alert/alert-settings-section.ts";
+import { notificationSourcesSettingsSection } from "@freeanima/app-frame/spa/settings/notifications/notification-sources-section.ts";
 import { habitatConfigSettingsBindings } from "@freeanima/app-frame/spa/settings/habitat-config/habitat-config-sections.ts";
 
 import type { DesktopSettingsApis } from "./companion-settings-api.ts";
@@ -23,6 +24,7 @@ export function createDesktopSettingsBindings(
     { section: shellModulesSettingsSection },
     { section: appearanceSettingsSection },
     { section: alertSettingsSection },
+    { section: notificationSourcesSettingsSection },
     { section: desktopGeneralSettingsSection, store: stores.habitat },
     { section: companionClientSettingsSection, store: stores.companionShell },
     { section: pomodoroFloatClientSettingsSection },

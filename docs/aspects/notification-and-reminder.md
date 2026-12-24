@@ -152,6 +152,8 @@ flowchart LR
 
 Inbox 协议、工具与 agent inject 细节仍在 [`notifications.md`](../cognition/notifications.md)。Alert 通道细节亦在该文 Alert / `deliverLocalReminder` 节。
 
+自动系统通知中的**软失败、Cron、进程内 builtin 失败、新邮件**四类默认关闭（不写 Inbox、不打断），可在「设置 → 栖息地服务 → 通知来源」按来源开启，配置键为运行时配置 `notifications.sources`。环境健康、任务/日历/番茄钟、聊天未读与 `notification_send` 工具不受该开关控制。
+
 ## 相关文档
 
 - Inbox / SAP / 工具：[`notifications.md`](../cognition/notifications.md)

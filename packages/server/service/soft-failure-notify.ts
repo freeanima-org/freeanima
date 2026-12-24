@@ -1,4 +1,5 @@
 import { getNotificationPort } from "@freeanima/capabilities/tools/notification";
+import { isActiveNotificationSourceEnabled } from "@freeanima/core/config";
 import { logCapability as logComponent } from "@freeanima/core/config/capability-injection";
 import type {
   SoftFailureNotifyFn,
@@ -13,6 +14,7 @@ import type {
 export const deliverSoftFailureNotify: SoftFailureNotifyFn = async (
   input: SoftFailureNotifyInput,
 ): Promise<SoftFailureNotifyResult> => {
+  if (!isActiveNotificationSourceEnabled("soft_failure")) return "skipped";
   const port = getNotificationPort();
   if (!port) return "skipped";
 

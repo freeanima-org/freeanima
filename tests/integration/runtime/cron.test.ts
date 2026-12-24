@@ -109,6 +109,8 @@ describePg("cron", () => {
     initRuntimeContext(runtime);
     registerServiceStores(fullDeps, pg.config);
 
+    pg.config.patchSection("notifications", { sources: { cron: true } });
+
     registerCronNotify(async (job, payload) => {
       const title = payload.success ? `Cron: ${job.name}` : `Cron failed: ${job.name}`;
       const body = payload.success ? payload.output : (payload.error ?? payload.output);
