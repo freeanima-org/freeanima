@@ -10,7 +10,7 @@ generate: _deps
 [no-cd]
 shapes: _deps
   {{ bun }} scripts/gen-shared-shapes/main.ts
-  {{ bun }} x oxfmt packages/shared/pg-shapes/rows
+  {{ bun }} fmt packages/shared/pg-shapes/rows
 
 [no-cd]
 shapes-check: _deps

@@ -11,7 +11,7 @@
     "@splicemood/lcov-to-cobertura": "^0.1.1",
     "@tailwindcss/vite": "^4.3.3",
     "@tauri-apps/cli": "^2.11.4",
-    "@types/bun": "^1.4.0",
+    "@types/bun": "^1.5.0",
     "@types/chrome": "^0.2.6",
     "@types/diff": "^8.0.0",
     "@types/mailparser": "^3.4.6",
@@ -20,7 +20,6 @@
     "@types/qrcode": "^1.5.6",
     "@types/three": "^0.186.0",
     "@types/ws": "^8.18.1",
-    "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^6.0.5",
     "bun-plugin-dir-import": "github:running-grass/bun-plugin-dir-import#v0.1.5",
     "cordis": "4.0.0-rc.10",
@@ -29,9 +28,6 @@
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
     "jszip": "^3.10.1",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.78.0",
-    "oxlint-tsgolint": "^7.0.2001",
     "png-to-ico": "^3.0.2",
     "png2icons": "^2.0.1",
     "sharp": "^0.35.3",
@@ -49,9 +45,9 @@
   "description": "逸灵风 Free Anima (TypeScript)",
   "license": "MIT",
   "engines": {
-    "bun": ">=1.4.0"
+    "bun": ">=1.5.0"
   },
-  "packageManager": "bun@1.4.0",
+  "packageManager": "bun@1.5.0",
   "private": true,
   "workspaces": [
     "packages/*",

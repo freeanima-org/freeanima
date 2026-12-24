@@ -127,10 +127,10 @@ auto_llm:
   `vault/agent-machine.key` 是可重建缓存（恢复后从数据维护解锁）。
 - 推荐本机栈：小时级 `pg_dump` + home tar（短保留）、WAL 归档（`archive_mode`）、周级
   `pg_basebackup` 做 PITR。逻辑转储以 postgres 超级用户恢复（`pg_restore --no-owner --no-acl
---no-comments`）。
+  --no-comments`）。
 - **搜索旁表：** 可重建索引数据在 `search_documents`（不在业务 `entities` /
   `messages`）。仅业务逻辑转储可排除它，例如 `pg_dump --exclude-table-data=search_documents
-…`，恢复后跑栖息地 **FTS rebuild**。要保持搜索热的完整转储应包含该表。
+  …`，恢复后跑栖息地 **FTS rebuild**。要保持搜索热的完整转储应包含该表。
 
 ## 集成测试（开发者）
 

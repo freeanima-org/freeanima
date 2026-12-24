@@ -112,7 +112,7 @@ id；session 用 `client_op_id` 幂等。
 1. Habitat **create/append/send** 写 RPC 支持 `client_op_id`（若尚未有）；实体写入顶层列
 2. 实现 `features/<slug>/ui/spa/lib/offline-store.ts`（或 stream adapter）
 3. `registerOfflineModule(adapter)` + `registerOfflineModuleCap({
-offlineWritable: true })`
+   offlineWritable: true })`
 4. `api.ts`：读走 `withOfflineCache`（或同语义）；写委托 offline-store，入口包
    `preferOnlineWrite`
 5. 更新 `docs/ops/remote-access.md`（若边界变化）

@@ -77,6 +77,7 @@ export function PwaNotices(): null {
         });
         reloadRef.current = updateSW;
 
+        // oxlint-disable-next-line unicorn/consistent-function-scoping -- 依赖组件 registrationRef
         const pollUpdate = () => {
           void registrationRef.current?.update();
         };

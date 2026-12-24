@@ -310,6 +310,7 @@ export function resetBundledHabitatRpcClientForTests(): void {
 
 export function subscribeBundledHabitatRpcConfigChanges(): () => void {
   if (typeof window === "undefined") return () => {};
+  // oxlint-disable-next-line unicorn/consistent-function-scoping -- 事件订阅回调语义就地表达
   const handler = (): void => {
     if (!hasBundledHabitatRpcAuthToken()) return;
     // 配置变更（Habitat URL / token）必须强制重建，不能复用旧连接。

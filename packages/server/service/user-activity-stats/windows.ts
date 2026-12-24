@@ -83,6 +83,7 @@ export function buildUserActivityWindows(nowMs: number = Date.now()): {
   const yesterday = shiftCstDay(today, -1);
   const dayBefore = shiftCstDay(today, -2);
 
+  // oxlint-disable-next-line unicorn/consistent-function-scoping -- 依赖局部 LABELS/cstDayBounds 语义
   const single = (id: ActivityWindowId, day: string): ActivityWindowDef => {
     const b = cstDayBounds(day);
     return { id, label: LABELS[id], from_iso: b.from_iso, to_iso: b.to_iso };
