@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 import { dirname, join, sep } from "node:path";
 
 export function resolveTiktokenWasmPath(repoRoot: string): string {
-  const require = createRequire(join(repoRoot, "package.json"));
+  const require = createRequire(join(repoRoot, "packages/core/package.json"));
   const tiktokenDir = dirname(require.resolve("tiktoken/package.json"));
   const wasmPath = join(tiktokenDir, "tiktoken_bg.wasm");
   if (!existsSync(wasmPath)) {
