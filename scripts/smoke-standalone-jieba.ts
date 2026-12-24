@@ -16,7 +16,7 @@ const ROOT = join(import.meta.dir, "..");
 const BIN = join(ROOT, "dist/anima-executable/anima");
 
 function resolveJiebaPackageDir(): string {
-  const require = createRequire(join(ROOT, "package.json"));
+  const require = createRequire(join(ROOT, "packages/core/package.json"));
   return dirname(require.resolve("@node-rs/jieba/package.json"));
 }
 
