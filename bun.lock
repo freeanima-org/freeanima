@@ -305,6 +305,9 @@
   "trustedDependencies": [
     "esbuild",
   ],
+  "patchedDependencies": {
+    "bun-plugin-dir-import@github:running-grass/bun-plugin-dir-import#78b6cad": "patches/bun-plugin-dir-import@github%3Arunning-grass%2Fbun-plugin-dir-import#78b6cad.patch",
+  },
   "overrides": {
     "@sinclair/typebox": "^0.34.52",
     "esbuild": "0.28.1",

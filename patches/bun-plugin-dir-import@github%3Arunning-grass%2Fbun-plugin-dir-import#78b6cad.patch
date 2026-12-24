@@ -1,0 +1,12 @@
+diff --git a/src/plugin.ts b/src/plugin.ts
+index c888cfb79266056fd59ccf1684ffee279214344c..879d0530f0a9240b8600548c5f630faba076bb4e 100644
+--- a/src/plugin.ts
++++ b/src/plugin.ts
+@@ -86,6 +86,7 @@ export function createDirImportPlugin(): BunPlugin {
+       });
+       // Bun 拆成 namespace=dir、path=./foo 时
+       build.onResolve({ filter: /.*/, namespace: "dir" }, (args) => {
++        if (isAbsolute(args.path)) return undefined;
+         const absDir = resolveDirPath(args.path, args.importer);
+         return { path: absDir, namespace: "dir" };
+       });
