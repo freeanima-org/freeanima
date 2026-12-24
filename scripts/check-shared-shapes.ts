@@ -44,7 +44,7 @@ function checkGeneratedFresh(): void {
     console.error(r.stdout, r.stderr);
     process.exit(r.status ?? 1);
   }
-  const fmt = spawnSync("bun", ["x", "oxfmt", "packages/shared/pg-shapes/rows"], {
+  const fmt = spawnSync("bun", ["fmt", "packages/shared/pg-shapes/rows"], {
     cwd: REPO_ROOT,
     encoding: "utf8",
   });
@@ -58,7 +58,7 @@ function checkGeneratedFresh(): void {
   });
   if (diff.status !== 0) {
     console.error(
-      "pg-shapes rows drift — run `just db shapes` && bun x oxfmt packages/shared/pg-shapes/rows and commit.\n" +
+      "pg-shapes rows drift — run `just db shapes` && bun fmt packages/shared/pg-shapes/rows and commit.\n" +
         (diff.stdout || ""),
     );
     process.exit(1);

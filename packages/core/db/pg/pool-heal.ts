@@ -71,7 +71,7 @@ export async function drainPoolWithRollback(pool: SQL, max: number): Promise<num
   } finally {
     for (const reserved of reservations) {
       try {
-        reserved.release();
+        await reserved.release();
       } catch {
         /* ignore */
       }

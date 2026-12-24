@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "options": {
     "typeAware": true
   },
@@ -119,7 +118,11 @@
         "react/react-in-jsx-scope": "off",
         "react/no-unstable-nested-components": "off",
         "react/rules-of-hooks": "error",
-        "react/exhaustive-deps": "error"
+        "react/exhaustive-deps": "error",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/memo-dependencies": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off"
       }
     },
     {
@@ -132,7 +135,11 @@
         "react/react-in-jsx-scope": "off",
         "react/no-unstable-nested-components": "off",
         "react/rules-of-hooks": "error",
-        "react/exhaustive-deps": "error"
+        "react/exhaustive-deps": "error",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/memo-dependencies": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off"
       }
     },
     {

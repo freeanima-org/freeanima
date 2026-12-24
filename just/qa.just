@@ -5,10 +5,10 @@ import '_common.just'
 # 注：≠ 全量 CI（CI 另跑 bun scripts/run-ci-tests.ts）
 [no-cd]
 check: _deps
-  {{ bun }} x tsgo -p tsconfig.json
-  {{ bun }} x oxlint .
+  {{ bun }} check
+  {{ bun }} lint .
   {{ bun }} scripts/stylelint.ts
-  {{ bun }} x oxfmt --check .
+  {{ bun }} fmt --check .
   {{ bun }} test packages scripts/oxlint-plugins --pass-with-no-tests --changed
   {{ bun }} scripts/check-frontend-no-drizzle.ts
   {{ bun }} scripts/check-shared-shapes.ts
@@ -66,9 +66,9 @@ check-retired-imports: _deps
 # husky pre-commit（与钩子同集合，避免漂移）
 [no-cd]
 pre-commit: _deps
-  {{ bun }} x tsgo -p tsconfig.json
-  {{ bun }} x oxlint .
-  {{ bun }} x oxfmt --check .
+  {{ bun }} check
+  {{ bun }} lint .
+  {{ bun }} fmt --check .
   {{ bun }} scripts/check-package-paths.ts
   {{ bun }} scripts/check-external-deps.ts
   {{ bun }} test packages scripts/oxlint-plugins --pass-with-no-tests --changed
@@ -80,15 +80,15 @@ pre-push: _deps
 
 [no-cd]
 typecheck: _deps
-  {{ bun }} x tsgo -p tsconfig.json
+  {{ bun }} check
 
 [no-cd]
 lint: _deps
-  {{ bun }} x oxlint .
+  {{ bun }} lint .
 
 [no-cd]
 lint-fix: _deps
-  {{ bun }} x oxlint --fix .
+  {{ bun }} lint --fix .
 
 [no-cd]
 stylelint: _deps
@@ -100,11 +100,11 @@ stylelint-fix: _deps
 
 [no-cd]
 fmt: _deps
-  {{ bun }} x oxfmt .
+  {{ bun }} fmt .
 
 [no-cd]
 fmt-check: _deps
-  {{ bun }} x oxfmt --check .
+  {{ bun }} fmt --check .
 
 # 全量单元 + 集成（串行）
 [no-cd]

@@ -577,6 +577,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
         };
 
         const readSnapshot = () => {
+          // oxlint-disable-next-line unicorn/consistent-function-scoping -- 回调共享流状态，就地绑定生命周期
           const onData = (ev: StreamApiEvent) => {
             if (generation !== _streamGeneration) return;
             const result = handleStreamEvent(ev, streamText, callbacks, (partial) => {
@@ -597,6 +598,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
               settleOk();
             }
           };
+          // oxlint-disable-next-line unicorn/consistent-function-scoping -- 回调共享流状态，就地绑定生命周期
           const onError = (err: Error) => {
             if (generation !== _streamGeneration) {
               aborted = true;
@@ -608,6 +610,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
             transportErrorMsg = err.message || "服务端错误";
             settleErr(err);
           };
+          // oxlint-disable-next-line unicorn/consistent-function-scoping -- 回调共享流状态，就地绑定生命周期
           const onComplete = () => {
             // abortStream 会 unsubscribe→finish→onComplete；必须 settle，否则 Promise 挂死
             if (generation !== _streamGeneration) {
@@ -786,6 +789,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
         };
 
         const attachStreamHandlers = (mode: "continue" | "resume") => {
+          // oxlint-disable-next-line unicorn/consistent-function-scoping -- 回调共享流状态，就地绑定生命周期
           const onData = (ev: StreamApiEvent) => {
             if (generation !== _streamGeneration) return;
             const result = handleStreamEvent(ev, streamText, callbacks, (partial) => set(partial));

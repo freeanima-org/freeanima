@@ -11,12 +11,7 @@ body {
   overflow: hidden;
   background: transparent;
   @apply text-foreground;
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   user-select: none;
 }
 
